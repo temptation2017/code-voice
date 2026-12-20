@@ -1,0 +1,11 @@
+{
+  "name": "code-voice",
+  "version": "1.0.0",
+  "description": "把源代码转换成屏幕阅读器会念出来的样子，纯前端零依赖",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "test:browser": "node scripts/browser-check.mjs"
+  }
+}

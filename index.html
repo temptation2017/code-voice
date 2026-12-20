@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>code-voice · 听听代码被读屏念成什么样</title>
+  <meta name="description" content="把源代码转换成屏幕阅读器会念出来的样子，纯本地处理，不上传。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#source">跳到代码输入</a>
+  <header class="top">
+    <h1>code-voice</h1>
+    <p class="sub">把源代码转换成屏幕阅读器会念出来的样子，看看盲人程序员“听到”的代码。全部在浏览器本地处理，不上传。</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="input-title">
+      <h2 id="input-title">1. 输入代码</h2>
+      <div class="toolbar">
+        <label>示例
+          <select id="example"><option value="">自定义</option></select>
+        </label>
+        <label>语言
+          <select id="language">
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript / TypeScript</option>
+            <option value="java">Java</option>
+            <option value="c">C / C++ / C#</option>
+          </select>
+        </label>
+        <label class="file-label">打开文件
+          <input type="file" id="file" accept=".txt,.py,.js,.ts,.java,.c,.cpp,.h,.cs,.go,.rs,text/*">
+        </label>
+        <button type="button" id="clear">清空</button>
+      </div>
+      <label class="sr-only" for="source">源代码</label>
+      <textarea id="source" rows="10" spellcheck="false" placeholder="在这里粘贴代码，或从上方选择示例"></textarea>
+    </section>
+
+    <section class="panel" aria-labelledby="opt-title">
+      <h2 id="opt-title">2. 朗读选项</h2>
+      <div class="toolbar">
+        <fieldset>
+          <legend>读法</legend>
+          <label><input type="radio" name="voice" value="zh" checked> 中文</label>
+          <label><input type="radio" name="voice" value="en"> English</label>
+        </fieldset>
+        <label>行首缩进
+          <select id="indent-mode">
+            <option value="level">读层级（缩进 2 级）</option>
+            <option value="spaces">读空格数</option>
+            <option value="none">不读</option>
+          </select>
+        </label>
+        <label>缩进宽度
+          <select id="indent-width">
+            <option value="auto">自动</option>
+            <option value="2">2</option>
+            <option value="4">4</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="line-numbers"> 朗读行号</label>
+        <label class="check"><input type="checkbox" id="structure" checked> 结构提示</label>
+        <label class="check"><input type="checkbox" id="merge-blanks" checked> 合并连续空行</label>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="play-title">
+      <h2 id="play-title">3. 朗读</h2>
+      <div class="toolbar" role="group" aria-label="朗读控制">
+        <button type="button" id="play" class="primary">▶ 播放</button>
+        <button type="button" id="pause">⏸ 暂停</button>
+        <button type="button" id="stop">⏹ 停止</button>
+        <label>语速 <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1" aria-valuetext="1 倍"> <output id="rate-out" for="rate">1.0×</output></label>
+        <label>从第 <input type="number" id="start-line" min="1" value="1" class="num"> 行开始</label>
+      </div>
+      <p id="speech-note" class="note" role="status"></p>
+    </section>
+
+    <section class="views" aria-label="原文与朗读文本">
+      <div class="panel view">
+        <h2>原文 <span id="indent-info" class="muted"></span></h2>
+        <ol id="src-view" class="lines" aria-label="原文，按行显示，左侧色条表示缩进层级"></ol>
+      </div>
+      <div class="panel view">
+        <div class="view-head">
+          <h2>朗读文本</h2>
+          <span class="actions">
+            <button type="button" id="copy">复制</button>
+            <button type="button" id="download">下载 .txt</button>
+          </span>
+        </div>
+        <ol id="out-view" class="lines" aria-label="朗读文本，按行显示"></ol>
+      </div>
+    </section>
+    <p id="status" class="note" role="status" aria-live="polite"></p>
+
+    <section class="panel" aria-labelledby="nav-title">
+      <h2 id="nav-title">结构导航 <span class="muted">（启发式识别，仅供参考）</span></h2>
+      <ol id="outline" class="outline"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>转换规则是按常见读屏习惯做的近似，不同读屏软件和设置的实际读法会有差别。<a href="https://github.com/temptation2017/code-voice">GitHub</a></p>
+  </footer>
+
+  <script src="js/convert.js"></script>
+  <script src="js/examples.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
