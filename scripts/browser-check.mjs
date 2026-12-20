@@ -10,7 +10,7 @@ const pageUrl = process.argv[2] || pathToFileURL(resolve('index.html')).href;
 const chrome = process.env.CHROME || 'google-chrome';
 const port = 9300 + Math.floor(Math.random() * 500);
 const profile = mkdtempSync(join(tmpdir(), 'code-voice-chrome-'));
-const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-sandbox',
+const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
   '--remote-debugging-port=' + port, '--user-data-dir=' + profile, '--window-size=1280,1000', 'about:blank'], { stdio: 'ignore' });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
